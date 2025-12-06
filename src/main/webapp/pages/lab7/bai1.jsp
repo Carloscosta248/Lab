@@ -1,16 +1,31 @@
-<%--
-  Created by IntelliJ IDEA.
-  User: Admin
-  Date: 12/2/2025
-  Time: 3:51 PM
-  To change this template use File | Settings | File Templates.
---%>
-<%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%@ page pageEncoding="utf-8"%>
+<!DOCTYPE html>
 <html>
-  <head>
-    <title>$Title$</title>
-  </head>
-  <body>
-  $END$
-  </body>
+<head>
+    <title>Bài 1: AJAX Fetch</title>
+</head>
+<body>
+<h2>Demo Fetch API</h2>
+<button onclick="loadUser()">Tải dữ liệu JSON</button>
+<h3 id="result" style="color: blue;"></h3>
+
+<script>
+    function loadUser() {
+        // Gọi đến Servlet
+        fetch('${pageContext.request.contextPath}/api/user')
+            .then(function(response) {
+                return response.json(); // Chuyển text thành Object JS
+            })
+            .then(function(data) {
+                console.log(data); // Xuất ra console
+                // Hiển thị lên màn hình
+                document.getElementById("result").innerText =
+                    "Họ tên: " + data.hoTen + " - Lương: " + data.luong;
+            })
+            .catch(function(err) {
+                console.error("Lỗi:", err);
+            });
+    }
+</script>
+</body>
 </html>
